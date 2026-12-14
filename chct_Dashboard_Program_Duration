@@ -1,0 +1,24 @@
+
+CREATE TABLE [dbo].[chct_Dashboard_Program_Duration]
+(
+    [Program] NVARCHAR(100) NOT NULL,
+    [Duration] NVARCHAR(50) NULL,
+    [Basis] NVARCHAR(20) NULL,
+    [Compliant_from] INT NULL,
+    [Compliant_to] INT NULL,
+    [NearDue_from] INT NULL,
+    [NearDue_to] INT NULL,
+    [Overdue] NVARCHAR(20) NULL,
+    [Is_business_date] BIT NOT NULL
+        CONSTRAINT [DF_chct_Dashboard_Program_Duration_Is_business_date]
+        DEFAULT (0),
+    [Status_concept] INT NOT NULL,
+    [Start_date_concept] INT NULL,
+    [End_date_concept] INT NULL,
+
+    CONSTRAINT [PK_chct_Dashboard_Program_Duration]
+        PRIMARY KEY CLUSTERED ([Program]),
+
+    CONSTRAINT [CK_chct_Dashboard_Program_Duration_Basis]
+        CHECK ([Basis] IS NULL OR [Basis] IN ('START', 'END', 'ELIGIBILITY'))
+);
