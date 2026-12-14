@@ -32,6 +32,236 @@ GO
 INSERT [dbo].[chct_Dashboard_Program_Duration] ([Program], [Duration], [Basis], [Compliant_from], [Compliant_to], [NearDue_from], [NearDue_to], [Overdue], [Is_business_date], [Status_concept], [Start_date_concept], [End_date_concept]) VALUES (N'PMUR', N'4 weeks', N'START', 1, 21, 22, 28, N'EndDate+1', 0, 507546, 507548, 507549)
 GO
 ALTER TABLE [dbo].[chct_Dashboard_Program_Duration]  WITH CHECK ADD  CONSTRAINT [CK_chct_Dashboard_Program_Duration_Basis] CHECK  (([Basis] IS NULL OR ([Basis]='ELIGIBILITY' OR [Basis]='END' OR [Basis]='START')))
+
+
+
+
+
+
+
+INSERT INTO [dbo].[chct_Dashboard_Program_Duration]
+(
+    [Program],
+    [Duration],
+    [Basis],
+    [Compliant_from],
+    [Compliant_to],
+    [NearDue_from],
+    [NearDue_to],
+    [Overdue],
+    [Is_business_date],
+    [Status_concept],
+    [Start_date_concept],
+    [End_date_concept]
+)
+VALUES
+-- MSCHN and AAPCA (separate programs; throughout eligibility)
+(
+    'MSCHN',
+    NULL,
+    'ELIGIBILITY',
+    NULL, NULL, NULL, NULL,
+    'EndDate+1',
+    0,
+    507526,
+    506937,
+    500544
+),
+(
+    'AAPCA',
+    NULL,
+    'ELIGIBILITY',
+    NULL, NULL, NULL, NULL,
+    'EndDate+1',
+    0,
+    507527,
+    500531,
+    500545
+),
+
+-- DM (8 weeks)
+(
+    'DM',
+    '8 weeks',
+    'START',
+    1, 49,
+    50, 56,
+    'EndDate+1',
+    0,
+    507528,
+    500528,
+    500542
+),
+
+-- CCM (12 weeks)
+(
+    'CCM',
+    '12 weeks',
+    'START',
+    1, 77,
+    78, 84,
+    'EndDate+1',
+    0,
+    507529,
+    500527,
+    500541
+),
+
+-- Disease Management programs
+(
+    'Asthma Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507530,
+    506924,
+    507552
+),
+(
+    'CAD Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507531,
+    506929,
+    507553
+),
+(
+    'CHF Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507532,
+    506925,
+    507554
+),
+(
+    'COPD Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507533,
+    506927,
+    507555
+),
+(
+    'Diabetes Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507534,
+    506931,
+    507556
+),
+(
+    'Weight Management',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507535,
+    506933,
+    507557
+),
+(
+    'Rheumatoid Arthritis Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507536,
+    506935,
+    507558
+),
+(
+    'Sickle Cell Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507537,
+    507386,
+    507559
+),
+
+-- Complex Case Management programs
+(
+    'Oncology Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507538,
+    507563,
+    507560
+),
+(
+    'Transplant Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507539,
+    506919,
+    507561
+),
+(
+    'ESRD Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507540,
+    506903,
+    507562
+),
+
+-- Other programs
+(
+    'CPW Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507541,
+    507567,
+    507564
+),
+(
+    'High Risk Perinatal Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507542,
+    507568,
+    507565
+),
+(
+    'Maternity Program',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507543,
+    507569,
+    507571
+),
+(
+    'Medical Health Event',
+    NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL,
+    0,
+    507544,
+    507570,
+    507566
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 GO
 ALTER TABLE [dbo].[chct_Dashboard_Program_Duration] CHECK CONSTRAINT [CK_chct_Dashboard_Program_Duration_Basis]
 GO
