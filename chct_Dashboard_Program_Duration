@@ -1,24 +1,37 @@
-
-CREATE TABLE [dbo].[chct_Dashboard_Program_Duration]
+USE [Deepthi]
+GO
+/****** Object:  Table [dbo].[chct_Dashboard_Program_Duration]    Script Date: 14-12-2026 20:02:38 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[chct_Dashboard_Program_Duration](
+	[Program] [nvarchar](100) NOT NULL,
+	[Duration] [nvarchar](50) NULL,
+	[Basis] [nvarchar](20) NULL,
+	[Compliant_from] [int] NULL,
+	[Compliant_to] [int] NULL,
+	[NearDue_from] [int] NULL,
+	[NearDue_to] [int] NULL,
+	[Overdue] [nvarchar](20) NULL,
+	[Is_business_date] [bit] NOT NULL CONSTRAINT [DF_chct_Dashboard_Program_Duration_Is_business_date]  DEFAULT ((0)),
+	[Status_concept] [int] NOT NULL,
+	[Start_date_concept] [int] NULL,
+	[End_date_concept] [int] NULL,
+ CONSTRAINT [PK_chct_Dashboard_Program_Duration] PRIMARY KEY CLUSTERED 
 (
-    [Program] NVARCHAR(100) NOT NULL,
-    [Duration] NVARCHAR(50) NULL,
-    [Basis] NVARCHAR(20) NULL,
-    [Compliant_from] INT NULL,
-    [Compliant_to] INT NULL,
-    [NearDue_from] INT NULL,
-    [NearDue_to] INT NULL,
-    [Overdue] NVARCHAR(20) NULL,
-    [Is_business_date] BIT NOT NULL
-        CONSTRAINT [DF_chct_Dashboard_Program_Duration_Is_business_date]
-        DEFAULT (0),
-    [Status_concept] INT NOT NULL,
-    [Start_date_concept] INT NULL,
-    [End_date_concept] INT NULL,
+	[Program] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
 
-    CONSTRAINT [PK_chct_Dashboard_Program_Duration]
-        PRIMARY KEY CLUSTERED ([Program]),
-
-    CONSTRAINT [CK_chct_Dashboard_Program_Duration_Basis]
-        CHECK ([Basis] IS NULL OR [Basis] IN ('START', 'END', 'ELIGIBILITY'))
-);
+GO
+INSERT [dbo].[chct_Dashboard_Program_Duration] ([Program], [Duration], [Basis], [Compliant_from], [Compliant_to], [NearDue_from], [NearDue_to], [Overdue], [Is_business_date], [Status_concept], [Start_date_concept], [End_date_concept]) VALUES (N'Aftercare', N'4 weeks', N'START', 1, 21, 22, 28, N'EndDate+1', 0, 507545, 507550, 507551)
+GO
+INSERT [dbo].[chct_Dashboard_Program_Duration] ([Program], [Duration], [Basis], [Compliant_from], [Compliant_to], [NearDue_from], [NearDue_to], [Overdue], [Is_business_date], [Status_concept], [Start_date_concept], [End_date_concept]) VALUES (N'BH Condition base Programs', N'8 weeks', N'START', 1, 49, 50, 56, N'EndDate+1', 0, 507547, 500532, 500546)
+GO
+INSERT [dbo].[chct_Dashboard_Program_Duration] ([Program], [Duration], [Basis], [Compliant_from], [Compliant_to], [NearDue_from], [NearDue_to], [Overdue], [Is_business_date], [Status_concept], [Start_date_concept], [End_date_concept]) VALUES (N'PMUR', N'4 weeks', N'START', 1, 21, 22, 28, N'EndDate+1', 0, 507546, 507548, 507549)
+GO
+ALTER TABLE [dbo].[chct_Dashboard_Program_Duration]  WITH CHECK ADD  CONSTRAINT [CK_chct_Dashboard_Program_Duration_Basis] CHECK  (([Basis] IS NULL OR ([Basis]='ELIGIBILITY' OR [Basis]='END' OR [Basis]='START')))
+GO
+ALTER TABLE [dbo].[chct_Dashboard_Program_Duration] CHECK CONSTRAINT [CK_chct_Dashboard_Program_Duration_Basis]
+GO
