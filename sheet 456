@@ -157,3 +157,134 @@ VALUES
     500540,
     500554
 );
+
+
+sheet 6
+INSERT INTO [dbo].[chct_Dashboard_Program_Duration]
+(
+    [Program],
+    [Duration],
+    [Basis],
+    [Compliant_from],
+    [Compliant_to],
+    [NearDue_from],
+    [NearDue_to],
+    [Overdue],
+    [Is_business_date],
+    [Status_concept],
+    [Start_date_concept],
+    [End_date_concept]
+)
+VALUES
+-- CareerReady (Annual)
+(
+    'CareerReady',
+    '1 year',
+    'START',
+    0, 179,
+    180, 365,
+    '>365',
+    0,
+    507518,
+    500538,
+    500552
+),
+
+-- Food Scholarship (Based on CareerReady / member eligibility)
+(
+    'Food Scholarship',
+    NULL,
+    'ELIGIBILITY',
+    NULL, NULL,
+    NULL, NULL,
+    NULL,
+    0,
+    507519,
+    507572,
+    507573
+),
+
+-- Pyx Health (Varies based on member eligibility)
+(
+    'Pyx Health',
+    NULL,
+    'ELIGIBILITY',
+    NULL, NULL,
+    NULL, NULL,
+    NULL,
+    0,
+    507520,
+    500534,
+    500548
+),
+
+-- Papa Pals (Varies based on member eligibility)
+(
+    'Papa Pals',
+    NULL,
+    'ELIGIBILITY',
+    NULL, NULL,
+    NULL, NULL,
+    NULL,
+    0,
+    507521,
+    500535,
+    500549
+),
+
+-- LifeReady (Annual)
+(
+    'LifeReady',
+    '1 year',
+    'START',
+    0, 179,
+    180, 365,
+    '>365',
+    0,
+    507522,
+    500537,
+    500551
+),
+
+-- Nutrition Counseling (6 months)
+(
+    'Nutrition Counseling',
+    '6 months',
+    'START',
+    0, 89,
+    90, 180,
+    '>180',
+    0,
+    507523,
+    500536,
+    500550
+),
+
+-- Operation ID (Varies based on member eligibility)
+(
+    'Operation ID',
+    NULL,
+    'ELIGIBILITY',
+    NULL, NULL,
+    NULL, NULL,
+    NULL,
+    0,
+    507524,
+    507574,
+    507575
+),
+
+-- SDOH Connections (8 weeks)
+(
+    'SDOH Connections',
+    '8 weeks',
+    'START',
+    0, 49,
+    50, 60,
+    '>60',
+    0,
+    507525,
+    507576,
+    507577
+);
+
