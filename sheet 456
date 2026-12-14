@@ -110,3 +110,50 @@ VALUES
     507580,
     507581
 );
+
+
+
+sheet 5
+INSERT INTO [dbo].[chct_Dashboard_Program_Duration]
+(
+    [Program],
+    [Duration],
+    [Basis],
+    [Compliant_from],
+    [Compliant_to],
+    [NearDue_from],
+    [NearDue_to],
+    [Overdue],
+    [Is_business_date],
+    [Status_concept],
+    [Start_date_concept],
+    [End_date_concept]
+)
+VALUES
+-- D-SNP CM: Active throughout eligibility
+(
+    'D-SNP CM',
+    NULL,
+    'ELIGIBILITY',
+    NULL, NULL,
+    NULL, NULL,
+    NULL,
+    0,
+    507516,
+    500539,
+    500553
+),
+
+-- SSBCI: Active throughout eligibility
+(
+    'SSBCI',
+    NULL,
+    'ELIGIBILITY',
+    NULL, NULL,
+    NULL, NULL,
+    NULL,
+    0,
+    507517,
+    500540,
+    500554
+);
