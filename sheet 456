@@ -1,0 +1,112 @@
+INSERT INTO [dbo].[chct_Dashboard_Program_Duration]
+(
+    [Program],
+    [Duration],
+    [Basis],
+    [Compliant_from],
+    [Compliant_to],
+    [NearDue_from],
+    [NearDue_to],
+    [Overdue],
+    [Is_business_date],
+    [Status_concept],
+    [Start_date_concept],
+    [End_date_concept]
+)
+VALUES
+-- Progeny: Always Green while Active
+(
+    'Progeny',
+    NULL, NULL,
+    NULL, NULL,
+    NULL, NULL,
+    NULL,
+    0,
+    507509,
+    500533,
+    500547
+),
+
+-- ER Diversion Program: Rules based on End Date
+(
+    'ER Diversion Program',
+    NULL,
+    'END',
+    1, 15,
+    16, 30,
+    '>30',
+    0,
+    507510,
+    505357,
+    505358
+),
+
+-- High Utilizer Program: Rules based on Start Date
+(
+    'High Utilizer Program',
+    NULL,
+    'START',
+    0, 30,
+    31, 45,
+    '>45',
+    0,
+    507511,
+    505362,
+    505363
+),
+
+-- Diabetes Prevention Program: Rules based on Start Date
+(
+    'Diabetes Prevention Program',
+    NULL,
+    'START',
+    0, 120,
+    121, 180,
+    '>180',
+    0,
+    507512,
+    505366,
+    505367
+),
+
+-- General Lifestyle Management Program: Rules based on Start Date
+(
+    'General Lifestyle Management Program',
+    NULL,
+    'START',
+    0, 120,
+    121, 180,
+    '>180',
+    0,
+    507513,
+    505370,
+    505371
+),
+
+-- Smoking Cessation: Rules based on Start Date
+(
+    'Smoking Cessation',
+    NULL,
+    'START',
+    0, 42,
+    43, 56,
+    '>56',
+    0,
+    507514,
+    507578,
+    507579
+),
+
+-- Mom and Baby Program: Rules based on Start Date (DOB-based calculation)
+(
+    'Mom and Baby Program',
+    NULL,
+    'START',
+    0, 365,
+    366, 730,
+    '>730',
+    0,
+    507515,
+    507580,
+    507581
+);
