@@ -265,3 +265,50 @@ VALUES
 GO
 ALTER TABLE [dbo].[chct_Dashboard_Program_Duration] CHECK CONSTRAINT [CK_chct_Dashboard_Program_Duration_Basis]
 GO
+
+
+sheet 3
+
+INSERT INTO [dbo].[chct_Dashboard_Program_Duration]
+(
+    [Program],
+    [Duration],
+    [Basis],
+    [Compliant_from],
+    [Compliant_to],
+    [NearDue_from],
+    [NearDue_to],
+    [Overdue],
+    [Is_business_date],
+    [Status_concept],
+    [Start_date_concept],
+    [End_date_concept]
+)
+VALUES
+('NF Hospice',  NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507499, 500641, 500642),
+('Age Out',    NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507500, 500638, 500639),
+('BH-L2',      NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507501, 500635, 500636),
+('ESRD',       NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507502, 500632, 500633),
+('HCBS AMH',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507503, 500629, 500630),
+('CFC IMD',    NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507504, 500623, 500624),
+('CFC LIDDA',  NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507505, 500652, 500653),
+('HCBS Waiver',NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507506, 507469, 507470),
+('CFC NF LOC', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507507, 507465, 507466),
+('SPMI',       NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, 507508, 500626, 500627);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
