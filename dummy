@@ -1,0 +1,116 @@
+using System.Globalization;
+using Dashboard.Application;
+using Dashboard.Domain;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Configuration;
+
+namespace Dashboard.Infrastructure;
+
+public sealed class DashboardSettingsProvider(
+    IConfiguration configuration,
+    IMemoryCache cache) : IDashboardSettingsProvider
+{
+    private const string CacheKey = "dashboard:runtime-settings";
+
+    public Task<DashboardConfiguration> GetAsync(
+        CancellationToken cancellationToken)
+    {
+        var result = cache.GetOrCreate(CacheKey, entry =>
+        {
+            var cacheMinutes = configuration.GetValue("Dashboard:CacheMinutes", 10);
+            entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(Math.Max(1, cacheMinutes));
+            var programs = LoadProgramDurationRowsFromSettings().Select(ToProgramDefinition).ToArray();
+            var holidays = configuration.GetSection("Holidays").Get<DateOnly[]>() ?? [];
+
+            return new DashboardConfiguration(
+                Get("Auth:Issuer"),
+                Get("Cca:ParentOrigin"),
+                Get("Auth:Subject"),
+                Get("CareAdvance:BaseUrl"),
+                Get("CareAdvance:UserApiPath"),
+                Get("CareAdvance:ConceptApiPath"),
+                GetInt("CareAdvance:TimeoutSeconds", 30),
+                GetInt("Dashboard:UserPageSize", 100),
+                GetInt("Dashboard:CacheMinutes", 10),
+                GetInt("Dashboard:MaxParallelSqlCalls", 5),
+                GetInt("Dashboard:MaxParallelConceptCalls", 10),
+                GetInt("Dashboard:MaxTeamDepth", 10),
+                GetNullableInt("Dashboard:ScLevelConceptId"),
+                GetNullableInt("Dashboard:IspStartDateConceptId"),
+                GetNullableInt("Dashboard:IspEndDateConceptId"),
+                GetNullableInt("Dashboard:AssessmentDateConceptId"),
+                Get("Dashboard:ActiveProgramValue", "Active"),
+                Get("Dashboard:DateFormat", "M/d/yyyy"),
+                holidays.ToHashSet(),
+                programs);
+
+            string Get(string appKey, string? fallback = null) =>
+                configuration[appKey] ?? fallback ?? string.Empty;
+
+            int GetInt(string appKey, int fallback) =>
+                int.TryParse(Get(appKey), NumberStyles.Integer, CultureInfo.InvariantCulture, out var value)
+                    ? Math.Max(1, value)
+                    : fallback;
+
+            int? GetNullableInt(string appKey) =>
+                int.TryParse(Get(appKey), NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value > 0
+                    ? value
+                    : null;
+
+            ProgramDurationSettings[] LoadProgramDurationRowsFromSettings() =>
+                configuration.GetSection("Dashboard:Programs").GetChildren()
+                    .Select(section => section.Get<ProgramDurationSettings>() ?? new ProgramDurationSettings())
+                    .ToArray();
+        });
+
+        return Task.FromResult(result ?? throw new InvalidOperationException("Dashboard configuration is unavailable."));
+    }
+
+    private static ProgramDefinition ToProgramDefinition(ProgramDurationSettings row)
+    {
+        var basis = row.Basis?.Trim().ToUpperInvariant() switch
+        {
+            "START" => DurationBasis.StartDate,
+            "END" => DurationBasis.EndDate,
+            "ELIGIBILITY" => DurationBasis.EligibilityOnly,
+            _ => DurationBasis.None
+        };
+        int? overdueAfter = null;
+        if (row.Overdue?.Trim() is { } overdue && overdue.StartsWith('>') &&
+            int.TryParse(overdue.AsSpan(1), NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed))
+        {
+            overdueAfter = parsed;
+        }
+
+        return new ProgramDefinition(
+            row.Program,
+            row.StatusConcept,
+            row.StartDateConcept,
+            row.EndDateConcept,
+            new ProgramDurationRule(
+                row.Program,
+                basis,
+                row.CompliantFrom,
+                row.CompliantTo,
+                row.NearDueFrom,
+                row.NearDueTo,
+                overdueAfter,
+                row.IsBusinessDate));
+    }
+
+    private sealed class ProgramDurationSettings
+    {
+        public string Program { get; set; } = string.Empty;
+        public string? Duration { get; set; }
+        public string? Basis { get; set; }
+        public int? CompliantFrom { get; set; }
+        public int? CompliantTo { get; set; }
+        public int? NearDueFrom { get; set; }
+        public int? NearDueTo { get; set; }
+        public string? Overdue { get; set; }
+        public bool IsBusinessDate { get; set; }
+        public int StatusConcept { get; set; }
+        public int? StartDateConcept { get; set; }
+        public int? EndDateConcept { get; set; }
+    }
+}
